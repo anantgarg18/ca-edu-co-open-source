@@ -37,7 +37,7 @@ export function remainingViewingMinutes({sourceMinutes,completedSourceMinutes=0,
   int(sourceMinutes,0,10000000);int(completedSourceMinutes,0,sourceMinutes);
   if(typeof speed!=='number'||!Number.isFinite(speed)||speed<0.25||speed>4)throw new RangeError('Playback speed must be 0.25–4');
   const result=(sourceMinutes-completedSourceMinutes)/speed;
-  return Math.ceil(result-1e-9);
+  return Math.max(0, Math.ceil(result-1e-9));
 }
 /** Propose additional backlog minutes without modifying existing reservations. */
 export function recoverBacklog({startDate,examDate,days=7,dailyBudget,minimumSession=15,backlogs,existing=[]}){
