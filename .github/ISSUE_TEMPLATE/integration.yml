@@ -1,0 +1,17 @@
+name: Integration feedback
+description: Share a real use case, reproducible example or missing capability
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: What did you try?
+      description: Use synthetic data only. A public integration link is optional.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What worked or failed?
+      description: Include environment, expected result and observed result. Do not post private records.
+    validations:
+      required: true

@@ -5,3 +5,5 @@ The project aims to lower the cost of developing educational study planning and 
 As of 30 December 2026, external adoption, downloads, dependent projects, active learner counts, and independent educational outcome improvements have not been verified. Do not treat private commits as public adoption. Future updates will cite actual public issues, pull requests, dependent repositories, release artifacts and voluntary, non-identifying feedback where available.
 
 Do not request stars, create artificial contributions or publish student-level analytics to support a sponsorship application.
+
+Phase 2 adds a local demo, runnable integration examples and a feedback template. These are adoption mechanisms, not evidence of adoption. Maintainer-created issues are work items, not independent user reports. Update this file only when evidence of real external use exists.

@@ -10,3 +10,21 @@ All functions are synchronous, deterministic and do not write input data or perf
 - `reviewCard({step=0,recalled,date})`: V3-compatible progression 0–6 with interval capped at 60 days. Returns reviewed, recalled, step and due only; does not copy arbitrary input fields. Adapted from V3 grade computation.
 
 Use ISO YYYY-MM-DD dates. Split overnight windows into two days. No time-zone conversion, database, automatic academic evaluation or validated learning-outcome guarantee. The library is not a full chatbot. Calling applications handle consent, data storage and access controls.
+
+## Backlog and numerical tools (0.2.0)
+
+- `remainingViewingMinutes({sourceMinutes,completedSourceMinutes=0,speed=1})`: ceiling of remaining source minutes divided by playback speed (0.25–4). Durations are nonnegative integers.
+- `reservedStudyMinutes(rows)`: rows contain date, kind ('planned' or 'actual'), minutes (0–1440), optional bookingId. Counts max(total planned, total actual) per date and booking, plus all unlinked records. No deduplication of unlinked rows.
+- `recoverBacklog({startDate,examDate,days=7,dailyBudget,minimumSession=15,backlogs,existing=[]})`: days 1–90; daily budget and dailyLimit in minutes. Each backlog has unique id, sourceMinutes, optional completedSourceMinutes and speed, dailyLimit. Existing rows follow reservedStudyMinutes, plus optional backlogId and done. Future unfinished planned records within the planning horizon credit outstanding work once per linked booking per date; the larger linked reservation consumes capacity. Exam date is excluded. Returns proposed date-level sessions, per-backlog required/credited/allocated/unallocated, and total unallocated. Round-robin start rotates by day. Greedy, not optimal; it neither writes records nor assigns clock times. Caller must deduplicate records and supply accurate linked IDs. If existing reservations exceed capacity or daily limits, the algorithm proposes no extra work against that exceeded constraint; it does not edit existing records.
+- `calculatorNames()`: supported identifiers.
+- `calculateAcademic(name, inputs)`: structured nonnegative finite numbers up to 1e12, returning name, formula, unit, value, and wholeUnits for break-even. No automatic currency conversion or statutory interpretation. JS floating-point arithmetic, not a financial ledger.
+
+| Calculator | Input order | Assumption |
+| --- | --- | --- |
+| simple-interest | principal, annual rate %, years | No compounding |
+| compound-amount | principal, annual rate %, years | Annual compounding, at most 100 years |
+| straight-line-depreciation | cost, residual, useful life | Full-year straight-line estimate |
+| break-even-units | fixed cost, contribution per unit | Constant positive contribution; wholeUnits rounds up |
+| current-ratio | current assets, current liabilities | Positive liabilities |
+
+Formulas are general educational primitives, not a complete syllabus, professional accounting or tax advice.

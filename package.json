@@ -1,13 +1,14 @@
 {
   "name": "ca-edu-co-learning-core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Offline study planning, revision and progress primitives for education.",
+  "description": "Offline study planning, backlog recovery, revision and educational calculation primitives.",
   "type": "module",
   "exports": "./src/index.js",
   "scripts": {
     "test": "node --test",
-    "example": "node examples/plan.js"
+    "example": "node examples/plan.js",
+    "example:academic": "node examples/academic.js"
   },
   "engines": {
     "node": ">=20"

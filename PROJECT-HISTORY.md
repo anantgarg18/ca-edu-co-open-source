@@ -19,3 +19,5 @@ These are maintainer-reported aggregate observations from the private Git histor
 ## Public module provenance
 
 The main Learning Core planner, review interval and weighted assessment primitives are new standalone implementations inspired by CA Edu Co. study workflows. The chapter progress and review-card computations in src/revision.js are adaptations of the V3 revision desk's pure metrics and grade functions. The adaptation excludes account-specific keys, persistence, UI, user records and private integration, validates inputs, caps stage and returns only documented fields. The public toolkit is not yet connected to the live app.
+
+Phase 2 (30 December 2026): read-only inspection of the latest available V3 revision desk and offline tutor led to adapted linked booking reservation, playback backlog allocation and five structured numerical formulas. New public validation, explicit IDs, date boundaries, conservation tests and examples are independent of the production account layer. No academic question bank or source corpus was copied. No public history was backdated.

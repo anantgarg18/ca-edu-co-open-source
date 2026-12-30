@@ -103,3 +103,6 @@ export function assessmentSummary(records) {
   return {attempts:records.length,earned,possible,percentage:possible===0?null:100*(earned/possible)};
 }
 export {chapterProgress, reviewCard} from './revision.js';
+
+export {reservedStudyMinutes, remainingViewingMinutes, recoverBacklog} from './backlog.js';
+export {calculateAcademic, calculatorNames} from './calculators.js';
