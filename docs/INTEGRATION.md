@@ -15,3 +15,7 @@ See the runnable examples for synthetic inputs. No telemetry or production acces
 ## Feedback
 
 If you try the library, report a reproducible use case, expected and observed result, Node/browser version and a fictional minimal example in GitHub Issues. Optional public links to integrations are welcome, not required. Do not submit student data or credentials. We welcome substantive fixes, documentation and independent examples; no request for stars or artificial engagement.
+
+## Knowledge and notes lab
+
+Run npm run example:knowledge and open the local browser lab to try concept retrieval and note annotation. Supply only rights-cleared, synthetic entries and test exact/no-match/ambiguous queries. Treat returned source labels as caller-supplied metadata. Preserve notes by using raw text and offsets; render with textContent, not innerHTML. See docs/ONBOARDING.md and docs/VERIFICATION.md.

@@ -7,3 +7,5 @@ As of 30 December 2026, external adoption, downloads, dependent projects, active
 Do not request stars, create artificial contributions or publish student-level analytics to support a sponsorship application.
 
 Phase 2 adds a local demo, runnable integration examples and a feedback template. These are adoption mechanisms, not evidence of adoption. Maintainer-created issues are work items, not independent user reports. Update this file only when evidence of real external use exists.
+
+Phase 3 expands the local lab and contributor onboarding, with structured retrieval and notes primitives that can be used beyond CA courses. At the pre-phase audit, public stars and forks were zero and both open issues were maintainer-created with no comments. These are honest baseline observations, not adoption. No independent contributor or learner impact is claimed.

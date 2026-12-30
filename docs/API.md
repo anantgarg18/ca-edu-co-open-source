@@ -28,3 +28,8 @@ Use ISO YYYY-MM-DD dates. Split overnight windows into two days. No time-zone co
 | current-ratio | current assets, current liabilities | Positive liabilities |
 
 Formulas are general educational primitives, not a complete syllabus, professional accounting or tax advice.
+
+## Concept retrieval and note annotation (0.3.0)
+
+- `searchConcepts({query,entries,subject,course,limit=5,aliases={}})`: caller supplies up to 10,000 entries with unique id, term, definition, optional course, subject, source text and up to 20 synonyms. Query up to 1000 characters; up to 200 single-word alias keys with phrase expansions. Unicode NFKC word normalization; exact, phrase and all-meaningful-word ranking, fixed score 300/200/100; ties sorted by id. Exact case-sensitive subject/course filters. Returns status, total and limited results, including the original definition and source label; never invents an answer. Scores are ranking values, not calibrated confidence. Unknown queries return no-match; ambiguity is not silently resolved. No fuzzy spelling correction, embeddings or statutory validation. The caller is responsible for rights, correctness and freshness of the corpus.
+- `annotateNotes(text,{literal=false}={})`: up to 60,000 characters. Returns lines with original raw text, absolute UTF-16 start offset, display kind and highlight spans (line-relative UTF-16 start/end, kind, original text), wordCount and highlightCount. Line endings and all content are retained (join raw lines with LF); highlights are heuristic reference and critical-term matches, not verified legal or accounting provisions. Literal mode disables classifications and highlights. No HTML generation or content rewriting. Consumers must render text safely, not inject it as markup.

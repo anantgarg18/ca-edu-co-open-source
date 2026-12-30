@@ -106,3 +106,6 @@ export {chapterProgress, reviewCard} from './revision.js';
 
 export {reservedStudyMinutes, remainingViewingMinutes, recoverBacklog} from './backlog.js';
 export {calculateAcademic, calculatorNames} from './calculators.js';
+
+export {searchConcepts} from './knowledge.js';
+export {annotateNotes} from './notes.js';

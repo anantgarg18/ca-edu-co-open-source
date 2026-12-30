@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {searchConcepts,annotateNotes} from '../src/index.js';
+const entries=[
+{id:'b',term:'Current ratio',definition:'Current assets divided by current liabilities.',subject:'Accounting',course:'Level 1',source:'Synthetic',secret:'excluded'},
+{id:'a',term:'Break-even point',definition:'Revenue equals total cost.',subject:'Costing',course:'Level 2',synonyms:['break even units']},
+{id:'c',term:'Ratio analysis',definition:'Synthetic example.',subject:'Accounting',course:'Level 2'}
+];
+const find=(query,extra={})=>searchConcepts({query,entries,...extra});
+test('retrieval exact, phrase, alias and synonym',()=>{assert.equal(find('CURRENT RATIO').results[0].match,'exact');assert.equal(find('Please explain the current ratio').results[0].match,'phrase');assert.equal(find('BEP',{aliases:{bep:'break even point'}}).results[0].id,'a');assert.equal(find('break even units').results[0].id,'a')});
+test('filter course and subject without broadening',()=>{assert.equal(find('ratio',{subject:'Accounting',course:'Level 2'}).results[0].id,'c');assert.equal(find('current ratio',{subject:'Costing'}).status,'no-match')});
+test('ambiguity retained and deterministic tie order',()=>{const r=find('ratio');assert.equal(r.total,2);assert.deepEqual(r.results.map(x=>x.id),['b','c']);assert.equal(find('ratio',{limit:1}).total,2)});
+test('no fuzzy substring, unknown or stopword-only matches',()=>{for(const q of ['rat','invented concept','what is the',''])assert.equal(find(q).status,'no-match')});
+test('unicode and punctuation normalization',()=>{assert.equal(find('ＣＵＲＲＥＮＴ　ＲＡＴＩＯ').results[0].id,'b');assert.equal(find('break—even point').results[0].id,'a');assert.equal(searchConcepts({query:'café',entries:[{id:'u',term:'café',definition:'Example'}]}).results[0].id,'u')});
+test('retrieval returns only documented fields and never mutates input',()=>{const before=JSON.stringify(entries),r=find('current ratio');assert.equal(r.results[0].definition,entries[0].definition);assert.equal(r.results[0].source,'Synthetic');assert.ok(!('secret'in r.results[0]));assert.equal(JSON.stringify(entries),before)});
+test('invalid corpus, duplicate ids, limit and aliases rejected',()=>{for(const x of [{entries:[entries[0],entries[0]]},{limit:0},{aliases:{'two words':'x'}},{aliases:{x:'!!!'}},{entries:[{id:'x',term:'!!!',definition:'a'}]}])assert.throws(()=>find('ratio',x))});
+test('prototype-like alias keys remain ordinary data',()=>{assert.equal(find('constructor',{aliases:JSON.parse('{"constructor":"current ratio"}')}).results[0].id,'b');assert.equal(find('constructor').status,'no-match')});
+test('notes preserve exact raw text, including CRLF and HTML-like content',()=>{const input='# Intro\r\nNever <script>alert(1)</script>\n\n x = y \n';const r=annotateNotes(input);assert.equal(r.lines.map(l=>l.raw).join('\n'),input);for(const l of r.lines)assert.equal(input.slice(l.start,l.start+l.raw.length),l.raw)});
+test('notes classification and exact reference/critical spans',()=>{const r=annotateNotes('# A\n## B\n- Point\nX = Y\nFlow: A -> B\n| a | b |\nSection 12(1) shall apply at 10.5% unless excluded.');assert.deepEqual(r.lines.map(l=>l.kind),['major','minor','point','formula','flow','table-row','paragraph']);assert.deepEqual(r.lines.at(-1).highlights.map(s=>s.text),['Section 12(1)','shall','10.5%','unless']);for(const l of r.lines)for(const h of l.highlights)assert.equal(l.raw.slice(h.start,h.end),h.text)});
+test('notes literal mode, empty text and boundaries',()=>{assert.equal(annotateNotes('AS 2 must apply',{literal:true}).highlightCount,0);assert.equal(annotateNotes('').wordCount,0);assert.equal(annotateNotes('mustard notional').highlightCount,0);assert.throws(()=>annotateNotes('x'.repeat(60001)));assert.throws(()=>annotateNotes('x',{literal:1}))});
+test('independent note reconstruction and offset invariant for 100 fixtures',()=>{for(let i=0;i<100;i++){const t='## Topic '+i+'\nSection '+i+' must apply at '+i+'%.\n';const r=annotateNotes(t);assert.equal(r.lines.map(x=>x.raw).join('\n'),t);assert.equal(r.highlightCount,3);for(const l of r.lines)for(const h of l.highlights)assert.equal(t.slice(l.start+h.start,l.start+h.end),h.text)}});
