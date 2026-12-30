@@ -19,3 +19,7 @@ If you try the library, report a reproducible use case, expected and observed re
 ## Knowledge and notes lab
 
 Run npm run example:knowledge and open the local browser lab to try concept retrieval and note annotation. Supply only rights-cleared, synthetic entries and test exact/no-match/ambiguous queries. Treat returned source labels as caller-supplied metadata. Preserve notes by using raw text and offsets; render with textContent, not innerHTML. See docs/ONBOARDING.md and docs/VERIFICATION.md.
+
+## Offline distribution
+
+Run npm run build:distribution with an empty dist folder or download the successful public CI distribution artifact. Extract it, verify SHA256SUMS and open the offline HTML directly; no local server is needed. Developers can install the included tarball in a separate project using npm install /path/to/file.tgz; no npm registry publication is needed. Use fictional data in the demonstration. See docs/RELEASE.md and docs/ACCESSIBILITY.md.

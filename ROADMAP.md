@@ -11,6 +11,8 @@
 - [x] Adapt generic retrieval and note annotation with synthetic examples and reproducible tests.
 - [ ] Obtain external academic review and independently contributed verification cases.
 - [ ] Evaluate explicit, tested integration into the private production app; no automatic deployment.
-- [ ] Release versioned updates with evidence of tests, issues and actual usage.
+- [x] Prepare reproducible offline demo and developer distribution, Pages-ready source and accessibility checks.
+- [ ] Owner publishes permanent GitHub release/tag and optionally enables public-only Pages hosting.
+- [ ] Record verified external usage and independent review.
 
 No promised release dates, usage counts or application approval.

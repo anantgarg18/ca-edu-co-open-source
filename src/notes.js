@@ -25,7 +25,8 @@ export function annotateNotes(text,{literal=false}={}){
       }
       spans.sort((a,b)=>a.start-b.start||b.end-a.end);
     }
-    const filtered=spans.filter((s,i)=>!spans.slice(0,i).some(p=>p.end>s.start));
+    let maxEnd=-1;
+    const filtered=spans.filter(s=>{const clear=s.start>=maxEnd;maxEnd=Math.max(maxEnd,s.end);return clear;});
     count+=filtered.length;
     const row={raw,start:offset,kind:literal?'literal':classify(raw),highlights:filtered};
     offset+=raw.length+1;

@@ -2,7 +2,7 @@
 
 The official public software initiative of [CA Edu Co.](https://ca-edu-co.netlify.app), an independent educational platform for CA Foundation and Intermediate preparation.
 
-## Learning Core 0.3.0
+## Learning Core 0.3.1
 
 Dependency-free, offline JavaScript primitives for educational applications: study planning, spaced revision, assessment summaries, chapter-progress metrics, backlog recovery and five general numerical calculators, deterministic concept retrieval and source-preserving note annotation.
 
@@ -15,6 +15,8 @@ npm run example:academic
 npm run example:knowledge
 ```
 
+For a downloadable, single-file offline lab and local npm package, open the latest successful [CI run](https://github.com/anantgarg18/ca-edu-co-open-source/actions) and download its distribution artifact while available, or run `npm run build:distribution` from a clean checkout with an empty `dist` folder. The lab does not need a local server. GitHub Pages landing source is ready; hosting requires the repository owner's Pages setting.
+
 Node.js 20+; no installation of runtime dependencies, account, API key or paid service required.
 
 ```js
@@ -26,6 +28,7 @@ const result = planStudy({
 const review = nextReview({date:'2027-01-04',recalled:true});
 ```
 
+- [Accessibility](docs/ACCESSIBILITY.md) · [Adoption pilot](docs/ADOPTION.md) · [Project evidence](docs/PROJECT-EVIDENCE.md)
 - [First contribution](docs/ONBOARDING.md) · [Verification](docs/VERIFICATION.md) · [Release process](docs/RELEASE.md)
 - [Integration guide and local browser demo](docs/INTEGRATION.md)
 - [API and limitations](docs/API.md)

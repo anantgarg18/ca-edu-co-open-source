@@ -1,11 +1,20 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Browser smoke</title></head><body><pre id="status">PENDING</pre><iframe title="Demo under test" src="../examples/browser/index.html" id="demo"></iframe><script type="module">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Browser smoke</title></head><body><pre id="status">PENDING</pre><iframe title="Demo under test" src="../examples/browser/index.html" id="demo" style="width:320px;height:640px"></iframe><script type="module">
 const frame=document.getElementById('demo'),status=document.getElementById('status');
 const fail=message=>status.textContent='FAIL: '+message;
+if(location.search==='?offline')frame.src='../dist/learning-core-0.3.1-offline.html';
 function check(){
  try{
   const d=frame.contentDocument, w=frame.contentWindow;
   if(!d.getElementById('matches')?.textContent.includes('Break-even point'))throw Error('initial concept');
   if(!d.getElementById('result').textContent.includes('Unallocated: 0'))throw Error('initial plan');
+  for(const width of [320,820,1440]){
+   frame.style.width=width+'px';
+   if(d.documentElement.scrollWidth>d.documentElement.clientWidth+1)throw Error('horizontal overflow at '+width);
+  }
+  if(!d.querySelector('main#content')||!d.querySelector('a.skip[href="#content"]'))throw Error('skip navigation');
+  for(const el of d.querySelectorAll('input,select,textarea'))if(!el.labels?.length)throw Error('unlabelled input');
+  d.querySelector('[name=query]').focus();
+  if(d.activeElement!==d.querySelector('[name=query]'))throw Error('keyboard focus target');
   const submit=id=>d.getElementById(id).dispatchEvent(new w.Event('submit',{cancelable:true,bubbles:true}));
   d.querySelector('[name=query]').value='not in corpus';submit('lookup');
   if(!d.getElementById('matches').textContent.includes('No matching'))throw Error('no-match state');

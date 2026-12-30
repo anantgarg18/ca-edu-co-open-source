@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 — 2026-12-30
+Release engineering: downloadable offline lab, local npm distribution and SHA-256 checksums, Pages-ready landing, accessibility improvements, responsive browser checks, dense-note annotation optimization, community pilot and transparent project evidence. Source and CI distribution candidate; no registry publication, production integration or claimed external adoption.
+
 ## 0.3.0 — 2026-12-30
 Added deterministic caller-supplied concept retrieval, source-preserving note annotations, local interactive lab, regression and browser smoke tests, packaging checks and onboarding. No production integration, academic corpus or registry publication. Versioned source candidate; GitHub tag/release requires separate creation.
 

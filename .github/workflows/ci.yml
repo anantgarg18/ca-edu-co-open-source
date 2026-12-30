@@ -13,5 +13,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - run: node --version && npm test && npm run check:package && npm run example && npm run example:academic && npm run example:knowledge
+      - run: node --version && npm test && npm run example && npm run example:academic && npm run example:knowledge
+      - run: npm run build:distribution && (cd dist && sha256sum -c SHA256SUMS)
       - run: google-chrome --version && npm run test:browser
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: learning-core-distribution
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
