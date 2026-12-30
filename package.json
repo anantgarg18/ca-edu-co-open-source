@@ -1,0 +1,16 @@
+{
+  "name": "ca-edu-co-learning-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline study planning, revision and progress primitives for education.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "example": "node examples/plan.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,3 @@
+# Contributing
+
+Open an issue describing a real use case or defect, using fictional inputs. For a change, fork the repository, add tests and update relevant API documentation, run npm test and npm run example, then open a pull request. Explain the change, provenance and test result. Do not include copyrighted study material, personal data, private credentials or production details. Contribute only material you have the right to submit under the repository's MIT licence; disclose relevant third-party attribution and AI-assisted changes for review. Maintainer review is required by policy; no contribution automatically reaches the production app.

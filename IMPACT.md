@@ -1,0 +1,7 @@
+# Impact and evidence
+
+The project aims to lower the cost of developing educational study planning and revision tools through reusable, dependency-free code. Its initial audience includes educational developers and student-led projects. A related educational website exists, but the public toolkit is new and not yet integrated with it.
+
+As of 30 December 2026, external adoption, downloads, dependent projects, active learner counts, and independent educational outcome improvements have not been verified. Do not treat private commits as public adoption. Future updates will cite actual public issues, pull requests, dependent repositories, release artifacts and voluntary, non-identifying feedback where available.
+
+Do not request stars, create artificial contributions or publish student-level analytics to support a sponsorship application.

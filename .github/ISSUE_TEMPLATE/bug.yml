@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible toolkit defect using fictional data
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction and expected result
+      description: Never include real student records, credentials or private production details.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Node version and observed result
+    validations:
+      required: true
